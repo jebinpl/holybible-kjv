@@ -1,6 +1,19 @@
 // Bible chapter video catalogue.
 // Edit this file to add, remove, or update chapter videos.
 window.BIBLE_VIDEO_DATA = {
+     "Matthew": {
+        "1": [
+            {
+                "title": "Generation of Jesus Christ",
+                "reference": "Matthew 1:1-17",
+                "videoId": "pfNk_eymlCI"
+            },
+            {
+                "title": "God With Us",
+                "reference": "Matthew 1:18-25",
+                "videoId": "qhqab9vk2_I"
+            }
+        ],
     "Matthew": {
         "4": [
             {
