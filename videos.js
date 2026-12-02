@@ -14,7 +14,6 @@ window.BIBLE_VIDEO_DATA = {
                 "videoId": "qhqab9vk2_I"
             }
         ],
-    "Matthew": {
         "4": [
             {
                 "title": "Jesus Temptation at the Wilderness",
