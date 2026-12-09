@@ -457,7 +457,7 @@ window.BIBLE_VIDEO_DATA = {
             },
             {
                 "title": "The Unforgiving Servant",
-                "reference": "Matthew 18:23,35",
+                "reference": "Matthew 18:23-35",
                 "videoId": "9KFvaOhzgCs"
             }
         ],
