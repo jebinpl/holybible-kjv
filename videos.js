@@ -14,28 +14,28 @@ window.BIBLE_VIDEO_DATA = {
                 "videoId": "qhqab9vk2_I"
             }
         ],
-                  "2": [
-            {
-                "title": "The Wise Men Seek Jesus",
-                "reference": "Matthew 2:1-10",
-                "videoId": "hxVbdjhoYN0"
-            },
-            {
-                "title": "The Wise Men Worship",
-                "reference": "Matthew 2:11-15",
-                "videoId": "E4n-_UHNxCI"
-            }
-            {
-                "title": "Rachel Weeping for Her Children",
-                "reference": "Matthew 2:16-18",
-                "videoId": "tduujv1AGQg"
-            }
-            {
-                "title": "He Shall Be Called a Nazarene",
-                "reference": "Matthew 2:19-23",
-                "videoId": "LOULQWrLw9w"
-            }
-        ],
+                 "2": [
+    {
+        "title": "The Wise Men Seek Jesus",
+        "reference": "Matthew 2:1-10",
+        "videoId": "hxVbdjhoYN0"
+    },
+    {
+        "title": "The Wise Men Worship",
+        "reference": "Matthew 2:11-15",
+        "videoId": "E4n-_UHNxCI"
+    },
+    {
+        "title": "Rachel Weeping for Her Children",
+        "reference": "Matthew 2:16-18",
+        "videoId": "tduujv1AGQg"
+    },
+    {
+        "title": "He Shall Be Called a Nazarene",
+        "reference": "Matthew 2:19-23",
+        "videoId": "LOULQWrLw9w"
+    }
+],
         "4": [
             {
                 "title": "Jesus Temptation at the Wilderness",
