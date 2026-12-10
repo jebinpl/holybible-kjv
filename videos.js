@@ -36,6 +36,18 @@ window.BIBLE_VIDEO_DATA = {
         "videoId": "LOULQWrLw9w"
     }
 ],
+           "3": [
+    {
+        "title": "John the Baptist",
+        "reference": "Matthew 3:1-12",
+        "videoId": "6MtjLWygxjg"
+    },
+    {
+        "title": "Baptism of Jesus",
+        "reference": "Matthew 3:13-17",
+        "videoId": "Kq-gdre9UL0"
+    }
+                ],
         "4": [
             {
                 "title": "Jesus Temptation at the Wilderness",
