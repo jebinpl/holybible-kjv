@@ -18,7 +18,7 @@ window.BIBLE_VIDEO_DATA = {
     {
         "title": "The Wise Men Seek Jesus",
         "reference": "Matthew 2:1-10",
-        "videoId": "hxVbdjhoYN0"
+        "videoId": "lWQq6CwMa-8"
     },
     {
         "title": "The Wise Men Worship",
