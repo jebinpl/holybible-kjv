@@ -11,6 +11,7 @@
     {"id":"default-e436","name":"E436.mp3","src":"./songs/english/E436.mp3","category":"english"},
     {"id":"default-e413","name":"E413.mp3","src":"./songs/english/E413.mp3","category":"english"},
     {"id":"default-e381","name":"E381.mp3","src":"./songs/english/E381.mp3","category":"english"},
+    {"id":"default-e302","name":"E302.mp3","src":"./songs/english/E302.mp3","category":"english"},
     {"id":"default-e405","name":"E405.mp3","src":"./songs/english/E405.mp3","category":"english"},
 
     {"id":"default-m248","name":"M248.mp3","src":"./songs/malayalam/M248.mp3","category":"malayalam"},
