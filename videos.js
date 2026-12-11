@@ -40,7 +40,7 @@ window.BIBLE_VIDEO_DATA = {
     {
         "title": "John the Baptist",
         "reference": "Matthew 3:1-12",
-        "videoId": "6MtjLWygxjg"
+        "videoId": "Y8LuwGZl440"
     },
     {
         "title": "Baptism of Jesus",
