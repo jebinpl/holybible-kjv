@@ -553,6 +553,28 @@ window.BIBLE_VIDEO_DATA = {
                 "reference": "Matthew 21:33-46",
                 "videoId": "OphgpM-mxtc"
             }
-        ]
+        ],
+          "22": [
+            {
+                "title": "Parable of the Marriage Feast",
+                "reference": "Matthew 22:1-14",
+                "videoId": "toouj6MoeK0"
+            },
+            {
+                "title": "Pharisees & Jesus Tribute Money",
+                "reference": "Matthew 22:15-22",
+                "videoId": "PLhvRwN4xcY"
+            },
+            {
+                "title": "Sadducees and Jesus Seven Bretheren",
+                "reference": "Matthew 22:23-33",
+                "videoId": "1gxYDkRW3bA"
+            },
+            {
+                "title": "Lawer & Jesus Pharisees",
+                "reference": "Matthew 22:34-46",
+                "videoId": "SHAPtStXC1U"
+            }
+          ]
     }
 };
