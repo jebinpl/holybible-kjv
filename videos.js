@@ -573,7 +573,51 @@ window.BIBLE_VIDEO_DATA = {
             {
                 "title": "Lawer & Jesus Pharisees",
                 "reference": "Matthew 22:34-46",
-                "videoId": "SHAPtStXC1U"
+                "videoId": "0dxEJ6Dv4Go"
+            }
+          ],
+          "23": [
+            {
+                "title": "Jesus with Multitudes and Disciples",
+                "reference": "Matthew 23:1-12",
+                "videoId": "gpDhpFwjk3s"
+            },
+            {
+                "title": "Woe to Scribes and Pharisees, Hypocrites!",
+                "reference": "Matthew 23:13-33",
+                "videoId": "sajsJZqrknY"
+            },
+            {
+                "title": "O Jerusalem, Jerusalem",
+                "reference": "Matthew 23:34-39",
+                "videoId": "EHfmmvP6_7U"
+            }
+          ],
+          "24": [
+            {
+                "title": "Jesus & Disciples on Mt Olives",
+                "reference": "Matthew 24:1-28",
+                "videoId": "mrBUTM9Nl8o"
+            },
+            {
+                "title": "After Tribulation",
+                "reference": "Matthew 24:29-31",
+                "videoId": "QX2c4zCCryU"
+            },
+            {
+                "title": "Parable of the fig Tree",
+                "reference": "Matthew 24:32-35",
+                "videoId": "pLQL0QHDvjQ"
+            },
+             {
+                "title": "That Day & Hour",
+                "reference": "Matthew 24:36-41",
+                "videoId": "68DUzBydd2c"
+            },
+             {
+                "title": "Be ye also Ready",
+                "reference": "Matthew 24:42-51",
+                "videoId": "puyd7hMC_q4"
             }
           ]
     }
