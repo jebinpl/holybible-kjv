@@ -5,7 +5,7 @@
    Daily Promise, backgrounds, and fonts
 ===================================================== */
 
-const CACHE_NAME = "holy-bible-v158";
+const CACHE_NAME = "holy-bible-v159";
 
 /* =====================================================
    APP FILES
@@ -642,6 +642,70 @@ if (
 
         return;
     }
+
+   
+/* =================================================
+   VIDEO CATALOGUE
+   Network first, cached fallback offline
+================================================= */
+
+if (
+    requestURL.origin === self.location.origin &&
+    requestURL.pathname.endsWith("/videos.js")
+) {
+    event.respondWith(
+        (async function () {
+
+            const cache = await caches.open(CACHE_NAME);
+
+            const cacheKey = new URL(
+                "./videos.js",
+                self.registration.scope
+            ).href;
+
+            try {
+
+                const response = await fetch(request, {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Video update failed");
+                }
+
+                await cache.put(
+                    cacheKey,
+                    response.clone()
+                );
+
+                return response;
+
+            } catch (error) {
+
+                const cachedResponse =
+                    await cache.match(cacheKey);
+
+                if (cachedResponse) {
+                    return cachedResponse;
+                }
+
+                return new Response(
+                    "window.BIBLE_VIDEO_DATA = {};",
+                    {
+                        headers: {
+                            "Content-Type":
+                                "application/javascript"
+                        }
+                    }
+                );
+
+            }
+
+        })()
+    );
+
+    return;
+}
 
     /* =================================================
        SAME-ORIGIN RESOURCES
