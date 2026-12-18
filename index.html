@@ -14794,6 +14794,7 @@ async function navigateBibleChapter(direction) {
         }
 
         await updateBibleReader(nextBook, nextChapter);
+        loadChapterVideos(nextBook, nextChapter);
 
         // Restart continuous speech from the destination chapter's first verse.
         // Keep the player visible and reset language rotation / verse index.
