@@ -571,7 +571,7 @@ window.BIBLE_VIDEO_DATA = {
                 "videoId": "1gxYDkRW3bA"
             },
             {
-                "title": "Lawer & Jesus Pharisees",
+                "title": "Lawyer & Jesus Pharisees",
                 "reference": "Matthew 22:34-46",
                 "videoId": "0dxEJ6Dv4Go"
             }
@@ -618,6 +618,23 @@ window.BIBLE_VIDEO_DATA = {
                 "title": "Be ye also Ready",
                 "reference": "Matthew 24:42-51",
                 "videoId": "puyd7hMC_q4"
+            }
+          ],
+          "25": [
+            {
+                "title": "Ten Virgins",
+                "reference": "Matthew 25:1-13",
+                "videoId": "JKSXqvAq3hA"
+            },
+            {
+                "title": "Man Traveelling into a Far Country",
+                "reference": "Matthew 25:14-30",
+                "videoId": "vBLCjrb9tXg"
+            },
+            {
+                "title": "Sheeps on Right, Goats on Left",
+                "reference": "Matthew 25:31-46",
+                "videoId": "S-PDoARAE78"
             }
           ]
     }
