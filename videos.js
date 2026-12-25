@@ -6,12 +6,12 @@ window.BIBLE_VIDEO_DATA = {
             {
                 "title": "Generation of Jesus Christ",
                 "reference": "Matthew 1:1-17",
-                "videoId": "pfNk_eymlCI"
+                "videoId": "1gsJZYpLxLw"
             },
             {
                 "title": "God With Us",
                 "reference": "Matthew 1:18-25",
-                "videoId": "qhqab9vk2_I"
+                "videoId": "UVAPlmGjuGQ"
             }
         ],
                  "2": [
