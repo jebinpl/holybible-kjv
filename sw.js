@@ -5,7 +5,7 @@
    Daily Promise, backgrounds, and fonts
 ===================================================== */
 
-const CACHE_NAME = "holy-bible-v160";
+const CACHE_NAME = "holy-bible-v161";
 
 /* =====================================================
    APP FILES
