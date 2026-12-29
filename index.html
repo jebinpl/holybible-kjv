@@ -10831,13 +10831,32 @@ function renderVerseFavorites() {
 
     return;
 }
+    
+    const sortedVerses = treasures.flatMap(function(item) {
 
-    treasures.forEach(function(item) {
+    return item.verses.map(function(verse) {
 
-        const book = item.book;
-        const chapter = item.chapter;
+        return {
+            item: item,
+            verse: verse,
+            savedAt: verse.savedAt || item.savedAt || null
+        };
 
-        item.verses.forEach(function(verse) {
+    });
+
+}).sort(function(a, b) {
+
+    return new Date(a.savedAt || 0).getTime() -
+           new Date(b.savedAt || 0).getTime();
+
+});
+
+sortedVerses.forEach(function(entry) {
+
+    const item = entry.item;
+    const verse = entry.verse;
+    const book = item.book;
+    const chapter = item.chapter;
 
             const box = document.createElement("div");
             box.className = "favorite-item";
@@ -11170,8 +11189,6 @@ info.appendChild(verseHeader);
             container.appendChild(box);
 
         });
-
-    });
 
 }
 
