@@ -750,5 +750,44 @@ window.BIBLE_VIDEO_DATA = {
                 "videoId": "zBw6QPtT99k"
             }
         ]
+    },
+    "Mark": {
+        "1": [
+            {
+                "title": "John Preaching & Baptism",
+                "reference": "Mark 1:1-8",
+                "videoId": "TlcPJfcQklo"
+            },
+            {
+                "title": "Jesus Baptized of John in Jordan",
+                "reference": "Mark 1:9-13",
+                "videoId": "3KxX35Tc07Y"
+            },
+            {
+                "title": "Jesus Calls Simon, Andrew, James & John",
+                "reference": "Mark 1:14-20",
+                "videoId": "S2kKbYtvMBk"
+            },
+            {
+                "title": "Jesus Rebukes an Unclean Spirit",
+                "reference": "Mark 1:21-28",
+                "videoId": "k7ID6ajXLT4"
+            },
+            {
+                "title": "Simon's wife's mother lay sick of a fever",
+                "reference": "Mark 1:29-31",
+                "videoId": "osOEimdLhKw"
+            },
+            {
+                "title": "Jesus heals divers diseases and cast out many Devils",
+                "reference": "Mark 1:32-39",
+                "videoId": "pe2359mrSEs"
+            },
+            {
+                "title": "Jesus Cleanses a Leper",
+                "reference": "Mark 1:40-45",
+                "videoId": "ovEt7qHeaqo"
+            }
+        ]
     }
 };
