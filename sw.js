@@ -352,6 +352,90 @@ self.addEventListener("fetch", function (event) {
 
     const requestURL = new URL(request.url);
 
+   /* =================================================
+   ENGLISH BIBLE JSON
+   Network first, cached fallback offline
+================================================= */
+
+const englishRoot = new URL(
+    "./bible/bible-en/",
+    self.registration.scope
+);
+
+if (
+    requestURL.href.startsWith(englishRoot.href) &&
+    requestURL.pathname.endsWith(".json")
+) {
+    event.respondWith(
+        (async function () {
+
+            const cache = await caches.open(CACHE_NAME);
+
+            const cacheKey =
+                requestURL.origin + requestURL.pathname;
+
+            const controller = new AbortController();
+
+            const timer = setTimeout(
+                () => controller.abort(),
+                5000
+            );
+
+            try {
+
+                const response = await fetch(request, {
+                    cache: "no-store",
+                    signal: controller.signal
+                });
+
+                if (!response.ok) {
+                    throw new Error("Bible update failed");
+                }
+
+                const data = await response.clone().json();
+
+                if (
+                    !data?.chapters ||
+                    !Object.keys(data.chapters).length
+                ) {
+                    throw new Error("Invalid Bible JSON");
+                }
+
+                try {
+                    await cache.put(
+                        cacheKey,
+                        response.clone()
+                    );
+                } catch (error) {
+                    console.warn("Cache update failed", error);
+                }
+
+                return response;
+
+            } catch (error) {
+
+                const cachedResponse =
+                    await cache.match(cacheKey);
+
+                if (cachedResponse) {
+                    return cachedResponse;
+                }
+
+                return new Response(
+                    "Bible file unavailable",
+                    { status: 503 }
+                );
+
+            } finally {
+                clearTimeout(timer);
+            }
+
+        })()
+    );
+
+    return;
+}
+
     /* =================================================
        EXTERNAL RESOURCES
        YouTube and external PDF libraries
