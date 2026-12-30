@@ -788,6 +788,33 @@ window.BIBLE_VIDEO_DATA = {
                 "reference": "Mark 1:40-45",
                 "videoId": "ovEt7qHeaqo"
             }
-        ]
+        ],
+         "2": [
+            {
+                "title": "Jesus Heals a Man Sick of the Palsy",
+                "reference": "Mark 2:1-12",
+                "videoId": "EnnnruGKpz8"
+            },
+           {
+                "title": "Jesus calls Levi the son of Alphaeus",
+                "reference": "Mark 2:13-14",
+                "videoId": "tye2j753YNk"
+            },
+            {
+                "title": "Jesus Eats with Publicans and Sinners",
+                "reference": "Mark 2:15-17",
+                "videoId": "tDUdp6v-pAM"
+            },
+          {
+                "title": "Fasting of Disciples of John Pharisees vs Jesus",
+                "reference": "Mark 2:18-22",
+                "videoId": "OEH3j9t1tYM"
+            },
+              {
+                "title": "Jesus & His Disciples through the Corn Fields",
+                "reference": "Mark 2:23-28",
+                "videoId": "vGRc4roI1k4"
+            }
+          ]
     }
 };
