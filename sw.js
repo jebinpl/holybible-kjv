@@ -132,6 +132,92 @@ BIBLE_LANGUAGES.forEach(function (language) {
     });
 });
 
+// Keep the last check with the book across worker restarts.
+const ENGLISH_TTL = 2 * 60 * 60 * 1000;
+const ENGLISH_CHECKED = "X-Bible-Checked-At";
+const pendingEnglish = new Map();
+
+async function prepareEnglishBook(response) {
+    if (!response.ok) throw new Error("English Bible request failed");
+    const bytes = await response.arrayBuffer();
+    const data = JSON.parse(new TextDecoder().decode(bytes));
+    if (!data?.chapters || !Object.keys(data.chapters).length) {
+        throw new Error("Invalid English Bible book");
+    }
+    const headers = new Headers(response.headers);
+    // The response body is already decoded.
+    headers.delete("Content-Encoding");
+    headers.delete("Content-Length");
+    headers.set(ENGLISH_CHECKED, String(Date.now()));
+    return new Response(bytes, { headers });
+}
+
+function serveEnglishBook(event, key) {
+    const lookup = (async () => {
+        let cache, cached;
+        try {
+            cache = await caches.open(CACHE_NAME);
+            cached = await cache.match(key);
+        } catch (error) {
+            console.warn("English cache unavailable", error);
+        }
+        const checked = Number(cached?.headers.get(ENGLISH_CHECKED));
+        const age = Date.now() - checked;
+        if (cached && checked > 0 && age >= 0 && age < ENGLISH_TTL) {
+            return { cached };
+        }
+
+        if (!pendingEnglish.has(key)) {
+            const task = refreshEnglishBook(key, cache, cached?.clone())
+                .finally(() => pendingEnglish.delete(key));
+            pendingEnglish.set(key, task);
+        }
+        return { cached, update: pendingEnglish.get(key) };
+    })();
+
+    // Register both promises synchronously. Only a cache miss waits for fetch.
+    event.waitUntil(lookup.then(({ update }) => update).then(() => undefined));
+    event.respondWith(lookup.then(async ({ cached, update }) =>
+        cached || (await update).clone()
+    ));
+}
+
+async function refreshEnglishBook(key, cache, backup) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+        const response = await fetch(key, {
+            cache: "no-store",
+            signal: controller.signal
+        });
+        const fresh = await prepareEnglishBook(response);
+        if (cache) {
+            try {
+                await cache.put(key, fresh.clone());
+            } catch (error) {
+                console.warn("English cache write failed", error);
+            }
+        }
+        return fresh;
+    } catch (error) {
+        // Preserve the old content and throttle failed checks too.
+        if (backup && cache) {
+            try {
+                const headers = new Headers(backup.headers);
+                headers.set(ENGLISH_CHECKED, String(Date.now()));
+                headers.delete("Content-Encoding");
+                headers.delete("Content-Length");
+                await cache.put(key, new Response(backup.body, { headers }));
+            } catch (writeError) {
+                console.warn("Could not record check", writeError);
+            }
+        }
+        return new Response("Bible file unavailable", { status: 503 });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 /* =====================================================
    INSTALL SERVICE WORKER
 ===================================================== */
@@ -161,7 +247,10 @@ self.addEventListener("install", function (event) {
                         );
 
                         if (response.ok) {
-                            await cache.put(file, response);
+                            const body = file.startsWith("./bible/bible-en/")
+                                ? await prepareEnglishBook(response)
+                                : response;
+                            await cache.put(file, body);
                         } else {
                             console.warn(
                                 "Offline cache skipped:",
@@ -354,87 +443,15 @@ self.addEventListener("fetch", function (event) {
 
    /* =================================================
    ENGLISH BIBLE JSON
-   Network first, cached fallback offline
+   Refresh each book on its first request after two hours.
 ================================================= */
 
-const englishRoot = new URL(
-    "./bible/bible-en/",
-    self.registration.scope
-);
-
-if (
-    requestURL.href.startsWith(englishRoot.href) &&
-    requestURL.pathname.endsWith(".json")
-) {
-    event.respondWith(
-        (async function () {
-
-            const cache = await caches.open(CACHE_NAME);
-
-            const cacheKey =
-                requestURL.origin + requestURL.pathname;
-
-            const controller = new AbortController();
-
-            const timer = setTimeout(
-                () => controller.abort(),
-                5000
-            );
-
-            try {
-
-                const response = await fetch(request, {
-                    cache: "no-store",
-                    signal: controller.signal
-                });
-
-                if (!response.ok) {
-                    throw new Error("Bible update failed");
-                }
-
-                const data = await response.clone().json();
-
-                if (
-                    !data?.chapters ||
-                    !Object.keys(data.chapters).length
-                ) {
-                    throw new Error("Invalid Bible JSON");
-                }
-
-                try {
-                    await cache.put(
-                        cacheKey,
-                        response.clone()
-                    );
-                } catch (error) {
-                    console.warn("Cache update failed", error);
-                }
-
-                return response;
-
-            } catch (error) {
-
-                const cachedResponse =
-                    await cache.match(cacheKey);
-
-                if (cachedResponse) {
-                    return cachedResponse;
-                }
-
-                return new Response(
-                    "Bible file unavailable",
-                    { status: 503 }
-                );
-
-            } finally {
-                clearTimeout(timer);
-            }
-
-        })()
-    );
-
-    return;
-}
+    const englishRoot = new URL("./bible/bible-en/", self.registration.scope);
+    if (requestURL.href.startsWith(englishRoot.href) &&
+        requestURL.pathname.endsWith(".json")) {
+        serveEnglishBook(event, requestURL.origin + requestURL.pathname);
+        return;
+    }
 
     /* =================================================
        EXTERNAL RESOURCES
